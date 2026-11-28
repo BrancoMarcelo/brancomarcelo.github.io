@@ -170,6 +170,11 @@ h2{font-family:var(--serif); font-size:18px; letter-spacing:.01em; font-weight:4
 .tf{background:none; border:0; color:var(--muted); font-family:var(--mono); font-size:11px; padding:5px 9px; border-radius:6px; cursor:pointer; letter-spacing:.02em}
 .tf:hover{color:var(--ink)}
 .tf.on{background:rgba(229,193,88,.14); color:var(--gold-l); box-shadow:inset 0 0 0 1px rgba(229,193,88,.3)}
+.chart-controls{display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; position:relative; z-index:2}
+.symbar{display:flex; gap:3px; padding:3px; border-radius:8px; border:1px solid rgba(229,193,88,.2); background:rgba(229,193,88,.05)}
+.sym{background:none; border:0; color:var(--muted); font-family:var(--sans); font-size:10px; font-weight:500; letter-spacing:.14em; padding:5px 9px; border-radius:6px; cursor:pointer; text-transform:uppercase; transition:color .2s ease, background .2s ease}
+.sym:hover{color:var(--ink)}
+.sym.on{background:linear-gradient(180deg, rgba(229,193,88,.2), rgba(229,193,88,.08)); color:var(--gold-l); box-shadow:inset 0 0 0 1px rgba(229,193,88,.34)}
 .chart-shell{position:relative; height:492px; border-radius:10px; overflow:hidden; background:#07080A; border:1px solid rgba(255,255,255,.045)}
 #tvchart{position:absolute; inset:0}
 .chart-fail{position:absolute; inset:0; display:none; place-items:center; text-align:center; padding:24px; background:#080A0E}
@@ -344,6 +349,10 @@ h2{font-family:var(--serif); font-size:18px; letter-spacing:.01em; font-weight:4
   .span4,.span5,.span3,.span8{grid-column:span 12}
   .chart-shell{height:340px}
   .chart-card h2{font-size:15px; letter-spacing:0}
+  .chart-card .card-head{flex-wrap:wrap; row-gap:10px}
+  .chart-controls{width:100%; justify-content:space-between; gap:6px}
+  .symbar{gap:2px; padding:2px}
+  .sym{font-size:9.5px; letter-spacing:.1em; padding:4px 7px}
   .tfbar{gap:2px; padding:2px}
   .tf{font-size:10px; padding:4px 7px}
   .card{padding:16px 16px 16px}
@@ -483,13 +492,20 @@ h2{font-family:var(--serif); font-size:18px; letter-spacing:.01em; font-weight:4
     <div class="card-head">
       <div>
         <div class="eyebrow">02 · Price Action</div>
-        <h2>BTC / USDT 실시간 차트</h2>
+        <h2 id="chartTitle">BTC / USDT 실시간 차트</h2>
       </div>
-      <div class="tfbar" id="tfbar">
-        <button class="tf" data-tf="15">15m</button>
-        <button class="tf on" data-tf="60">1h</button>
-        <button class="tf" data-tf="240">4h</button>
-        <button class="tf" data-tf="D">1D</button>
+      <div class="chart-controls">
+        <div class="symbar" id="symbar" role="tablist" aria-label="차트 심볼 전환">
+          <button class="sym on" data-sym="btc" role="tab" aria-selected="true">BTC</button>
+          <button class="sym" data-sym="eth" role="tab" aria-selected="false">ETH</button>
+          <button class="sym" data-sym="nasdaq" role="tab" aria-selected="false">NASDAQ</button>
+        </div>
+        <div class="tfbar" id="tfbar">
+          <button class="tf" data-tf="15">15m</button>
+          <button class="tf on" data-tf="60">1h</button>
+          <button class="tf" data-tf="240">4h</button>
+          <button class="tf" data-tf="D">1D</button>
+        </div>
       </div>
     </div>
     <div class="chart-shell">
@@ -1276,18 +1292,25 @@ function renderTimeline(){
 }
 
 /* ---------- chart ---------- */
-var chartTimer=null, curTf='60';
+var SYMS={
+  btc:{tv:'BINANCE:BTCUSDT', title:'BTC / USDT 실시간 차트', short:'BTC'},
+  eth:{tv:'BINANCE:ETHUSDT', title:'ETH / USDT 실시간 차트', short:'ETH'},
+  nasdaq:{tv:'OANDA:NAS100USD', title:'NASDAQ 100 실시간 차트', short:'NASDAQ'}
+};
+var chartTimer=null, curTf='60', curSym='btc';
 function mountChart(tf){
-  curTf=tf;
+  curTf=tf; if(!SYMS[curSym]) curSym='btc';
+  var sym=SYMS[curSym];
   var host=$('#tvchart');
   $('#chartFail').classList.remove('show');
+  var titleEl=$('#chartTitle'); if(titleEl) titleEl.textContent=sym.title;
   host.innerHTML='';
   if(!window.TradingView){ $('#chartFail').classList.add('show'); return; }
   var box=$('#tvchart'); var cw=Math.max(240, box.clientWidth||600), chh=Math.max(220, box.clientHeight||480);
   try{
     /* eslint-disable no-new */
     new TradingView.widget({
-      container_id:'tvchart', symbol:'BINANCE:BTCUSDT', interval:tf, timezone:'Asia/Seoul',
+      container_id:'tvchart', symbol:sym.tv, interval:tf, timezone:'Asia/Seoul',
       theme:'dark', style:'1', locale:'kr', toolbar_bg:'#0B0D12', enable_publishing:false,
       hide_side_toolbar: window.innerWidth<820, allow_symbol_change:false, save_image:false,
       withdateranges:false, autosize:false, width:cw, height:chh, backgroundColor:'rgba(7,8,10,1)',
@@ -1295,15 +1318,29 @@ function mountChart(tf){
     });
   }catch(e){ $('#chartFail').classList.add('show'); return; }
   clearTimeout(chartTimer);
-  chartTimer=setTimeout(function(){
-    if(!document.querySelector('#tvchart iframe')) $('#chartFail').classList.add('show');
-  },9000);
+  var tries=0;
+  (function watch(){
+    if(document.querySelector('#tvchart iframe')){ $('#chartFail').classList.remove('show'); return; }
+    if(++tries>15){ $('#chartFail').classList.add('show'); return; }
+    chartTimer=setTimeout(watch,1000);
+  })();
 }
 function bindChart(){
   $$('#tfbar .tf').forEach(function(b){
     b.addEventListener('click',function(){
       $$('#tfbar .tf').forEach(function(x){ x.classList.toggle('on',x===b); });
       mountChart(b.getAttribute('data-tf'));
+    });
+  });
+  $$('#symbar .sym').forEach(function(b){
+    b.addEventListener('click',function(){
+      var next=b.getAttribute('data-sym');
+      $$('#symbar .sym').forEach(function(x){
+        var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on?'true':'false');
+      });
+      if(next===curSym) return;
+      curSym=next;
+      mountChart(curTf);
     });
   });
 }
