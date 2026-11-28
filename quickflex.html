@@ -179,7 +179,7 @@ svg{display:block}
 .dow span:last-child{color:rgba(56,189,248,.72)}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .cell{
-  position:relative;min-width:0;min-height:61px;
+  position:relative;min-width:0;min-height:66px;
   border-radius:11px;padding:5px 1px 4px;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   background:rgba(255,255,255,.022);
@@ -194,6 +194,12 @@ svg{display:block}
 }
 .cell .d{font-size:11.5px;font-weight:600;color:var(--tx-3);line-height:1.15;letter-spacing:-.02em}
 .cell.has .d{color:var(--tx-2)}
+.cell.sat .d{color:rgba(56,189,248,.85)}
+.cell.sun .d,.cell.hol .d{color:rgba(251,113,133,.88)}
+.cell .hd{font-size:7px;line-height:1.15;font-weight:600;letter-spacing:-.04em;margin-top:1.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx-3)}
+.cell.hol .hd{color:rgba(251,113,133,.82)}
+.cell.ev .hd{color:rgba(251,191,36,.8)}
+.cell .cr{position:absolute;top:0;right:1px;font-size:7.5px;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.75);pointer-events:none}
 .cell.today .d{
   color:#0b0f17;background:var(--mint);border-radius:999px;
   padding:0 5px;font-weight:750;font-size:10.5px;line-height:15px;
@@ -236,6 +242,11 @@ svg{display:block}
 .dp-date em.sun{color:var(--rose)}
 .dp-date em.sat{color:var(--cyan)}
 .dp-sub{font-size:10.5px;color:var(--tx-3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-tags{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px}
+.dp-tags span{display:inline-flex;align-items:center;font-size:9.5px;font-weight:650;letter-spacing:-.01em;padding:2px 7px;border-radius:7px;white-space:nowrap;line-height:1.3}
+.dp-tags .t-hol{color:#ffb9c2;background:rgba(251,113,133,.11);border:1px solid rgba(251,113,133,.22)}
+.dp-tags .t-ev{color:#fcd77a;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.2)}
+.dp-tags .t-crown{color:#ffe1a8;background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(251,146,60,.1));border:1px solid rgba(251,191,36,.3)}
 .dp-amt{font-size:10.5px;color:var(--tx-3);white-space:nowrap;text-align:right}
 .dp-amt b{font-size:17px;font-weight:700;color:var(--tx);letter-spacing:-.03em;margin-right:1px}
 .dp-close{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--tx-2);font-size:13px;flex:none}
@@ -346,6 +357,19 @@ svg{display:block}
 .hero-rate b{color:#7fe9db;font-weight:650}
 .hero-rate i{font-style:normal;color:rgba(102,116,138,.7)}
 
+/* ---------- streak ---------- */
+.hero-streak{margin-top:8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.streak-pill{
+  display:inline-flex;align-items:center;gap:4px;height:23px;padding:0 10px;border-radius:999px;
+  font-size:10.5px;font-weight:750;letter-spacing:-.01em;color:#ffdcae;
+  background:linear-gradient(135deg,rgba(251,146,60,.2),rgba(251,191,36,.1));
+  border:1px solid rgba(251,146,60,.32);
+  box-shadow:0 6px 16px -12px rgba(251,146,60,.9);
+}
+.streak-pill b{font-weight:800;color:#ffe9cc}
+.streak-note{font-size:10px;color:var(--tx-3);letter-spacing:-.01em;white-space:nowrap}
+.streak-note b{color:var(--tx-2);font-weight:650}
+
 /* ---------- receipt button ---------- */
 .tools .rc-btn{
   margin-left:2px;height:24px;padding:0 10px;border-radius:999px;font-size:10.5px;font-weight:650;
@@ -454,8 +478,10 @@ svg{display:block}
   .stat b{font-size:16px}
   .stat k{font-size:10px}
   .dow span{font-size:11px}
-  .cell{min-height:76px;padding-top:8px}
+  .cell{min-height:80px;padding-top:8px}
   .cell .d{font-size:13px}
+  .cell .hd{font-size:8px;margin-top:2px}
+  .cell .cr{font-size:9px;right:2px}
   .cell .c{font-size:10px}
   .cell .a{font-size:10.5px;margin-top:2px}
   .cell .h{font-size:9.5px}
@@ -534,6 +560,7 @@ svg{display:block}
         <div class="hero-amt"><span id="heroNum">0</span><span class="cur">원</span></div>
         <div class="hero-sub" id="heroSub">기록을 시작해 보세요</div>
         <div class="hero-rate" id="heroRate" hidden></div>
+        <div class="hero-streak" id="heroStreak" hidden></div>
 
         <div class="goal">
           <button class="goal-line" id="goalBtn">
@@ -589,6 +616,7 @@ svg{display:block}
       <div class="dp-head">
         <div class="dp-hl">
           <div class="dp-date" id="dpDate">—</div>
+          <div class="dp-tags" id="dpTags" hidden></div>
           <div class="dp-sub" id="dpSub">—</div>
         </div>
         <div class="dp-amt"><b id="dpTotal">0</b>원</div>
@@ -728,6 +756,157 @@ var fnum=function(v){var n=parseFloat(String(v).replace(/[^\d.]/g,''));return is
 var hround=function(n){return Math.round((n||0)*10)/10;};
 var fmtH=function(h){h=hround(h);return Number.isInteger(h)?String(h):h.toFixed(1);};
 
+/* ---------------- KR holidays & events ---------------- */
+/* 날짜|이름|칸에 보이는 짧은 이름 — 2025~2028년 대한민국 관공서 공휴일(대체·임시 포함) */
+var HOL_DATA=[
+  '2025-01-01|신정',
+  '2025-01-27|임시공휴일|임시',
+  '2025-01-28|설날 연휴',
+  '2025-01-29|설날',
+  '2025-01-30|설날 연휴',
+  '2025-03-01|삼일절',
+  '2025-03-03|삼일절 대체|대체',
+  '2025-05-05|어린이날·부처님오신날|어린이날',
+  '2025-05-06|어린이날 대체|대체',
+  '2025-06-06|현충일',
+  '2025-08-15|광복절',
+  '2025-10-03|개천절',
+  '2025-10-05|추석 연휴',
+  '2025-10-06|추석',
+  '2025-10-07|추석 연휴',
+  '2025-10-08|추석 연휴 대체|대체',
+  '2025-10-09|한글날',
+  '2025-12-25|성탄절',
+  '2026-01-01|신정',
+  '2026-02-16|설날 연휴',
+  '2026-02-17|설날',
+  '2026-02-18|설날 연휴',
+  '2026-03-01|삼일절',
+  '2026-03-02|삼일절 대체|대체',
+  '2026-05-01|노동절',
+  '2026-05-05|어린이날',
+  '2026-05-24|부처님오신날',
+  '2026-05-25|부처님오신날 대체|대체',
+  '2026-06-03|전국동시지방선거|선거일',
+  '2026-06-06|현충일',
+  '2026-07-17|제헌절',
+  '2026-08-15|광복절',
+  '2026-08-17|광복절 대체|대체',
+  '2026-09-24|추석 연휴',
+  '2026-09-25|추석',
+  '2026-09-26|추석 연휴',
+  '2026-10-03|개천절',
+  '2026-10-05|개천절 대체|대체',
+  '2026-10-09|한글날',
+  '2026-12-25|성탄절',
+  '2027-01-01|신정',
+  '2027-02-06|설날 연휴',
+  '2027-02-07|설날',
+  '2027-02-08|설날 연휴',
+  '2027-02-09|설날 대체|대체',
+  '2027-03-01|삼일절',
+  '2027-05-01|노동절',
+  '2027-05-03|노동절 대체|대체',
+  '2027-05-05|어린이날',
+  '2027-05-13|부처님오신날',
+  '2027-06-06|현충일',
+  '2027-07-17|제헌절',
+  '2027-07-19|제헌절 대체|대체',
+  '2027-08-15|광복절',
+  '2027-08-16|광복절 대체|대체',
+  '2027-09-14|추석 연휴',
+  '2027-09-15|추석',
+  '2027-09-16|추석 연휴',
+  '2027-10-03|개천절',
+  '2027-10-04|개천절 대체|대체',
+  '2027-10-09|한글날',
+  '2027-10-11|한글날 대체|대체',
+  '2027-12-25|성탄절',
+  '2027-12-27|성탄절 대체|대체',
+  '2028-01-01|신정',
+  '2028-01-26|설날 연휴',
+  '2028-01-27|설날',
+  '2028-01-28|설날 연휴',
+  '2028-03-01|삼일절',
+  '2028-04-12|국회의원선거|총선',
+  '2028-05-01|노동절',
+  '2028-05-02|부처님오신날',
+  '2028-05-05|어린이날',
+  '2028-06-06|현충일',
+  '2028-07-17|제헌절',
+  '2028-08-15|광복절',
+  '2028-10-02|추석 연휴',
+  '2028-10-03|추석·개천절|추석',
+  '2028-10-04|추석 연휴',
+  '2028-10-05|추석 대체|대체',
+  '2028-10-09|한글날',
+  '2028-12-25|성탄절'
+];
+/* 배송 물량이 몰리는 기념일·행사 */
+var EVT_DATA=[
+  '2025-02-14|발렌타인데이',
+  '2025-03-14|화이트데이',
+  '2025-05-01|근로자의 날',
+  '2025-05-08|어버이날',
+  '2025-05-15|스승의날',
+  '2025-05-21|부부의날',
+  '2025-11-11|빼빼로데이',
+  '2025-11-28|블랙프라이데이',
+  '2025-12-24|크리스마스이브',
+  '2026-02-14|발렌타인데이',
+  '2026-03-14|화이트데이',
+  '2026-05-08|어버이날',
+  '2026-05-15|스승의날',
+  '2026-05-21|부부의날',
+  '2026-11-11|빼빼로데이',
+  '2026-11-27|블랙프라이데이',
+  '2026-12-24|크리스마스이브',
+  '2027-02-14|발렌타인데이',
+  '2027-03-14|화이트데이',
+  '2027-05-08|어버이날',
+  '2027-05-15|스승의날',
+  '2027-05-21|부부의날',
+  '2027-11-11|빼빼로데이',
+  '2027-11-26|블랙프라이데이',
+  '2027-12-24|크리스마스이브',
+  '2028-02-14|발렌타인데이',
+  '2028-03-14|화이트데이',
+  '2028-05-08|어버이날',
+  '2028-05-15|스승의날',
+  '2028-05-21|부부의날',
+  '2028-11-11|빼빼로데이',
+  '2028-11-24|블랙프라이데이',
+  '2028-12-24|크리스마스이브'
+];
+var SHORT_NAME={
+  '설날 연휴':'설연휴','설날':'설날','추석 연휴':'추석연휴','추석':'추석',
+  '부처님오신날':'부처님','성탄절':'성탄절','어린이날':'어린이날',
+  '현충일':'현충일','삼일절':'삼일절','광복절':'광복절','개천절':'개천절',
+  '한글날':'한글날','제헌절':'제헌절','노동절':'노동절','신정':'신정',
+  '임시공휴일':'임시','근로자의 날':'근로자의',
+  '발렌타인데이':'발렌타','화이트데이':'화이트','어버이날':'어버이',
+  '스승의날':'스승의','부부의날':'부부의','빼빼로데이':'빼빼로',
+  '블랙프라이데이':'블랙프라이','크리스마스이브':'크리스마스'
+};
+var HOL={}, EVT={};
+function loadDayTable(list,into){
+  list.forEach(function(row){
+    var p=row.split('|');
+    var n=p[1]||'공휴일';
+    into[p[0]]={n:n,s:p[2]||SHORT_NAME[n]||n};
+  });
+}
+loadDayTable(HOL_DATA,HOL);
+loadDayTable(EVT_DATA,EVT);
+function holInfo(k){
+  var h=HOL[k], e=EVT[k];
+  if(!h&&!e) return null;
+  var names=[];
+  if(h) names.push(h.n);
+  if(e) names.push(e.n);
+  return {n:names.join(' · '), s:(h||e).s, h:!!h, hol:h||null, event:e||null};
+}
+
 /* ---------------- state ---------------- */
 var state, view, sel=null, mode='gross', expOpen=false, rateEdit=null;
 
@@ -805,6 +984,50 @@ function weekAgg(){
   return s;
 }
 
+/* ---------------- streak / best day ---------------- */
+function hasWork(k){ return dCount(k)>0||dHours(k)>0; }
+function currentStreak(){
+  var n=new Date(), d=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  if(!hasWork(dkey(d.getFullYear(),d.getMonth(),d.getDate()))) d.setDate(d.getDate()-1);
+  var len=0;
+  while(len<1000){
+    if(!hasWork(dkey(d.getFullYear(),d.getMonth(),d.getDate()))) break;
+    len++; d.setDate(d.getDate()-1);
+  }
+  return len;
+}
+function monthStreak(y,m){
+  var last=new Date(y,m+1,0).getDate(), best=0, run=0;
+  for(var i=1;i<=last;i++){
+    if(hasWork(dkey(y,m,i))){ run++; if(run>best) best=run; }
+    else run=0;
+  }
+  return best;
+}
+function monthBest(y,m){
+  var pre=y+'-'+pad(m+1)+'-', key=null, val=0;
+  for(var k in state.days){
+    if(k.indexOf(pre)!==0) continue;
+    var g=dGross(k), v=mode==='net'?(g-dExp(k)):g;
+    if(v>val){ val=v; key=k; }
+  }
+  return {key:key,val:val};
+}
+function renderDayTags(){
+  var el=$('#dpTags'); if(!el) return;
+  if(!sel){ el.innerHTML=''; el.hidden=true; return; }
+  var y=+sel.slice(0,4), m=+sel.slice(5,7);
+  var hi=holInfo(sel), b=monthBest(y,m-1), parts=[];
+  if(hi&&hi.hol) parts.push('<span class="t-hol">'+esc(hi.hol.n)+'</span>');
+  if(hi&&hi.event) parts.push('<span class="t-ev">'+esc(hi.event.n)+'</span>');
+  if(b.key===sel){
+    var n=new Date(), isCur=(y===n.getFullYear()&&(m-1)===n.getMonth());
+    parts.push('<span class="t-crown">👑 '+(isCur?'이번 달':m+'월')+' 최고 기록</span>');
+  }
+  el.innerHTML=parts.join('');
+  el.hidden=!parts.length;
+}
+
 /* ---------------- render: hero ---------------- */
 function renderHero(){
   var a=monthAgg(view.y,view.m);
@@ -843,6 +1066,18 @@ function renderHero(){
       hrEl.hidden=true;
       hrEl.innerHTML='';
     }
+  }
+
+  // 연속 출근 · 이번 달 최장
+  var stEl=$('#heroStreak');
+  if(stEl){
+    var st=currentStreak(), ms=monthStreak(view.y,view.m);
+    var n0=new Date(), isCur=(view.y===n0.getFullYear()&&view.m===n0.getMonth());
+    var sh='';
+    if(st>=2) sh+='<span class="streak-pill" title="배송 건수나 근무 시간이 기록된 날 기준">🔥 <b>'+st+'일</b> 연속</span>';
+    if(ms>=3&&ms!==st) sh+='<span class="streak-note">'+(isCur?'이번 달':(view.m+1)+'월')+' 최장 <b>'+ms+'일</b></span>';
+    stEl.innerHTML=sh;
+    stEl.hidden=!sh;
   }
 
   var gt=$('#goalText'), gp=$('#goalPct'), fill=$('#goalFill');
@@ -887,6 +1122,7 @@ function renderCalendar(){
     if(gv>0){ max=Math.max(max,gv); min=Math.min(min,gv); }
   }
   if(!isFinite(min)) min=0;
+  var bestKey=monthBest(y,m).key;
   var now=new Date(), tKey=dkey(now.getFullYear(),now.getMonth(),now.getDate());
   var html='';
 
@@ -894,8 +1130,12 @@ function renderCalendar(){
     if(!d){ html+='<div class="cell blank"></div>'; return; }
     var k=pre+pad(d), c=dCount(k), g=dGross(k), e=dExp(k), hh=dHours(k);
     var amt=mode==='net'?(g-e):g;
+    var wd=new Date(y,m,d).getDay();
+    var hi=holInfo(k);
     var cls='cell';
     if(c>0||hh>0) cls+=' has';
+    if(wd===0) cls+=' sun'; else if(wd===6) cls+=' sat';
+    if(hi) cls+=hi.h?' hol':' ev';
     if(k===tKey) cls+=' today';
     if(k===sel) cls+=' sel';
     var style='';
@@ -904,8 +1144,10 @@ function renderCalendar(){
       var t=max>min?Math.max(0,Math.min(1,(v-min)/(max-min))):0.6;
       style=' style="--t:'+(0.42+t*0.95).toFixed(2)+'"';
     }
-    html+='<button class="'+cls+'" data-k="'+k+'"'+style+' aria-label="'+(m+1)+'월 '+d+'일">'+
+    html+='<button class="'+cls+'" data-k="'+k+'"'+style+' aria-label="'+(m+1)+'월 '+d+'일'+(hi?', '+esc(hi.n):'')+'">'+
+      (k===bestKey?'<span class="cr" aria-hidden="true">👑</span>':'')+
       '<span class="d">'+d+'</span>'+
+      (hi?'<span class="hd">'+esc(hi.s)+'</span>':'')+
       (c>0?'<span class="c">'+won(c)+'건</span>':'')+
       (amt?'<span class="a">'+compact(amt)+'</span>':'')+
       (hh>0?'<span class="h">'+fmtH(hh)+'h</span>':'')+
@@ -1056,6 +1298,7 @@ function setHours(v){
 }
 function updatePanelTotals(){
   if(!sel) return;
+  renderDayTags();
   var g=dGross(sel), e=dExp(sel), c=dCount(sel), net=g-e, hrs=dHours(sel);
   var day=state.days[sel];
   $('#dpTotal').textContent=won(g);
