@@ -182,6 +182,25 @@ h2{font-family:var(--serif); font-size:18px; letter-spacing:.01em; font-weight:4
 .chart-fail p{margin:0; color:var(--muted); font-size:12px; line-height:1.7}
 .chart-fail b{display:block; color:var(--ink2); font-size:13px; margin-bottom:6px; font-weight:500}
 
+/* ---------- chart fullscreen (CSS mode · works on iOS Safari) ---------- */
+.fsbtn{display:inline-flex; align-items:center; gap:5px; margin-left:auto; background:none; border:1px solid rgba(229,193,88,.22); color:var(--gold-l);
+  border-radius:8px; padding:5px 9px; font-family:var(--sans); font-size:10px; letter-spacing:.1em; cursor:pointer; white-space:nowrap;
+  transition:background .2s ease, border-color .2s ease, color .2s ease}
+.fsbtn:hover,.fsbtn:active{background:rgba(229,193,88,.1); border-color:rgba(229,193,88,.4); color:#FFF4D2}
+.fsbtn svg{width:12px; height:12px; display:block; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.fsbtn .ic-collapse{display:none}
+.chart-card.is-full .fsbtn .ic-expand{display:none}
+.chart-card.is-full .fsbtn .ic-collapse{display:block}
+.chart-card.is-full{position:fixed; top:0; right:0; bottom:0; left:0; inset:0; z-index:9999; width:100vw; height:100vh; height:100dvh; max-width:none;
+  margin:0; border-radius:0; border:0; box-shadow:none; background:#090B10; overflow:hidden;
+  padding:calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column}
+.chart-card.is-full .card-head{margin-bottom:10px; flex:0 0 auto; gap:8px}
+.chart-card.is-full .chart-shell{flex:1 1 auto; height:auto; min-height:0; border-radius:6px}
+.chart-card.is-full .chart-controls{margin-left:auto}
+body.chart-locked{overflow:hidden; padding-bottom:0; overscroll-behavior:contain}
+body.chart-locked .masthead{display:none}
+
 /* ---------- sentiment ---------- */
 .gauge-box{position:relative; display:grid; place-items:center; margin:-2px 0 0}
 .gauge{width:100%; max-width:272px; height:auto; overflow:visible}
@@ -355,6 +374,7 @@ h2{font-family:var(--serif); font-size:18px; letter-spacing:.01em; font-weight:4
   .sym{font-size:9.5px; letter-spacing:.1em; padding:4px 7px}
   .tfbar{gap:2px; padding:2px}
   .tf{font-size:10px; padding:4px 7px}
+  .fsbtn{padding:4px 7px; font-size:9.5px; gap:4px}
   .card{padding:16px 16px 16px}
   .timeline{grid-template-columns:1fr; row-gap:0}
   .tl-item{display:grid; grid-template-columns:66px 16px 1fr; align-items:start; gap:6px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.04)}
@@ -506,6 +526,11 @@ h2{font-family:var(--serif); font-size:18px; letter-spacing:.01em; font-weight:4
           <button class="tf" data-tf="240">4h</button>
           <button class="tf" data-tf="D">1D</button>
         </div>
+        <button class="fsbtn" id="chartFullBtn" type="button" aria-pressed="false" aria-label="차트를 전체화면으로 보기">
+          <svg class="ic-expand" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M14 10v4h-4M2 10v4h4"/></svg>
+          <svg class="ic-collapse" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h4V2M14 6h-4V2M10 14v-4h4M6 14v-4H2"/></svg>
+          <span id="chartFullTxt">전체화면</span>
+        </button>
       </div>
     </div>
     <div class="chart-shell">
@@ -1325,6 +1350,43 @@ function mountChart(tf){
     chartTimer=setTimeout(watch,1000);
   })();
 }
+/* CSS fullscreen mode: iOS Safari has no requestFullscreen() for elements, so the card
+   itself is expanded to the viewport instead of using the Fullscreen API. */
+var chartFull=false, chartScrollY=0, chartResizeTimer=null;
+function setChartFull(on){
+  var card=$('.chart-card'); if(!card) return;
+  on=!!on; if(chartFull===on) return;
+  chartFull=on;
+  if(on) chartScrollY=window.pageYOffset||document.documentElement.scrollTop||0;
+  card.classList.toggle('is-full',on);
+  document.body.classList.toggle('chart-locked',on);
+  var btn=$('#chartFullBtn');
+  if(btn){
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.setAttribute('aria-label',on?'차트 전체화면 닫기':'차트를 전체화면으로 보기');
+  }
+  var txt=$('#chartFullTxt'); if(txt) txt.textContent=on?'축소':'전체화면';
+  if(on) window.scrollTo(0,0);
+  /* the TradingView widget is sized when mounted, so remount after the new layout settles */
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    mountChart(curTf);
+    if(on && btn && btn.focus){ try{ btn.focus({preventScroll:true}); }catch(e){ try{ btn.focus(); }catch(e2){} } }
+    if(!on) window.scrollTo(0,chartScrollY);
+  }); });
+}
+function bindChartFull(){
+  var btn=$('#chartFullBtn');
+  if(btn) btn.addEventListener('click',function(){ setChartFull(!chartFull); });
+  document.addEventListener('keydown',function(e){
+    if(!chartFull) return;
+    if(e.key==='Escape'||e.key==='Esc'||e.keyCode===27){ e.preventDefault(); setChartFull(false); }
+  });
+  window.addEventListener('resize',function(){
+    if(!chartFull) return;
+    clearTimeout(chartResizeTimer);
+    chartResizeTimer=setTimeout(function(){ if(chartFull) mountChart(curTf); },260);
+  });
+}
 function bindChart(){
   $$('#tfbar .tf').forEach(function(b){
     b.addEventListener('click',function(){
@@ -1343,6 +1405,7 @@ function bindChart(){
       mountChart(curTf);
     });
   });
+  bindChartFull();
 }
 function loadChartLib(){
   if(window.TradingView){ mountChart(curTf); return; }
