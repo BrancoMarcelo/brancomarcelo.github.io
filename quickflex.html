@@ -355,9 +355,14 @@ svg{display:block}
 .hrs-quick button.on{color:#08211f;background:linear-gradient(135deg,#5eead4,#2dd4bf);border-color:transparent;font-weight:700}
 .hrs-quick button:active{transform:scale(.96)}
 .hrs-quick .hrs-clr{flex:.74;color:var(--tx-3);background:transparent;border-color:transparent}
+.hrs-alt{display:flex;gap:5px}
 .hrs-def{margin-top:6px;width:100%;height:26px;border-radius:8px;font-size:10px;font-weight:650;letter-spacing:-.01em;
   color:#8ff0e3;background:rgba(45,212,191,.09);border:1px dashed rgba(45,212,191,.32)}
 .hrs-def:active{background:rgba(45,212,191,.18)}
+.hrs-rev{color:rgba(157,243,232,.82);background:rgba(255,255,255,.04);border-style:solid;border-color:rgba(45,212,191,.2)}
+.hrs-step input.auto{color:#8ff0e3;font-weight:650}
+.hrs-hint.auto{color:rgba(94,234,212,.78)}
+.hrs-hint.custom{color:rgba(251,191,36,.72)}
 
 /* ---------- hero avg rate ---------- */
 .hero-rate{margin-top:6px;font-size:10.5px;color:var(--tx-3);letter-spacing:-.01em;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -390,7 +395,10 @@ svg{display:block}
 .rc-modal{max-width:520px}
 .rc-body{padding:2px 16px 18px}
 .rc-prev{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:#0a0e16;box-shadow:0 18px 44px -24px rgba(0,0,0,.95)}
-.rc-prev canvas{display:block;width:100%;height:auto}
+.rc-prev canvas{display:none}
+.rc-prev img{display:block;width:100%;height:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;touch-action:manipulation}
+.rc-hint{margin:10px 0 0;font-size:10px;line-height:1.6;color:rgba(94,234,212,.82);letter-spacing:-.01em;text-align:center}
+.rc-hint b{font-weight:700;color:#8ff0e3}
 .rc-actions{display:flex;gap:8px;margin-top:12px}
 .rc-actions button{flex:1;height:44px;border-radius:12px;font-size:13px;font-weight:680;letter-spacing:-.01em;transition:.15s;display:flex;align-items:center;justify-content:center;gap:6px}
 .rc-actions button svg{width:15px;height:15px}
@@ -553,6 +561,22 @@ svg{display:block}
 .wear-done{height:26px;padding:0 11px;border-radius:8px;font-size:10.5px;font-weight:650;color:#8ff0e3;
   background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.26);flex:none;transition:.13s}
 .wear-done:active{transform:scale(.95);background:rgba(45,212,191,.2)}
+.wear-editbtn{width:21px;height:21px;border-radius:6px;color:rgba(125,216,248,.75);font-size:10px;display:grid;place-items:center;background:rgba(56,189,248,.08);flex:none}
+.wear-editbtn.on{color:#08211f;background:linear-gradient(135deg,#7dd8f8,#38bdf8)}
+.wear-edit{margin-top:8px;padding:9px 10px 8px;border-radius:11px;background:rgba(56,189,248,.055);border:1px solid rgba(56,189,248,.18)}
+.we-row{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.we-row span{font-size:10px;letter-spacing:-.01em;color:var(--tx-3);flex:0 0 62px}
+.we-row input{flex:1;min-width:0;height:30px;padding:0 9px;border-radius:8px;font-size:11.5px;color:var(--tx);
+  background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.we-row input:focus{outline:none;border-color:rgba(56,189,248,.5)}
+.we-row em{font-style:normal;font-size:9.5px;color:var(--tx-3);flex:none;margin-left:-3px}
+.we-btns{display:flex;gap:6px;margin-top:8px}
+.we-btns button{flex:1;height:29px;border-radius:8px;font-size:11px;font-weight:650;letter-spacing:-.01em}
+.we-save{color:#08211f;background:linear-gradient(135deg,#5eead4,#2dd4bf)}
+.we-cancel{color:var(--tx-3);background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.qedit{display:block;margin:7px auto 0;font-size:9.5px;color:rgba(125,216,248,.65);background:none;border:0;letter-spacing:-.01em}
+.qedit:active{color:#7dd8f8}
+.odo-quick button{white-space:nowrap}
 .wear-form{display:flex;gap:6px;margin-top:10px}
 .wear-form input{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:9px;font-size:11.5px;
   background:rgba(255,255,255,.045);border:1px solid var(--line);color:var(--tx)}
@@ -836,7 +860,7 @@ body.sheet-open .tabbar{transform:translateY(112%)}
         <div class="hrs" id="hrsBox">
           <div class="hrs-top">
             <span class="hrs-k">근무 시간</span>
-            <span class="hrs-hint">넣으면 실질 시급이 나와요</span>
+            <span class="hrs-hint" id="hrsHint">넣으면 실질 시급이 나와요</span>
             <div class="stepper hrs-step">
               <button data-hstep="-0.5" aria-label="30분 빼기">−</button>
               <input data-hours inputmode="decimal" placeholder="0" aria-label="근무 시간">
@@ -850,7 +874,10 @@ body.sheet-open .tabbar{transform:translateY(112%)}
             <button data-hset="10">10시간</button>
             <button class="hrs-clr" data-hclear>지우기</button>
           </div>
-          <button class="hrs-def" id="hrsDef" data-hdef hidden></button>
+          <div class="hrs-alt">
+            <button class="hrs-def" id="hrsDef" data-hdef hidden></button>
+            <button class="hrs-def hrs-rev" id="hrsRevert" data-hrevert hidden></button>
+          </div>
         </div>
         <div class="exp">
           <button class="exp-head" id="expHead" aria-expanded="false">
@@ -954,9 +981,15 @@ body.sheet-open .tabbar{transform:translateY(112%)}
           <span class="odo-u">km</span>
         </div>
         <div class="odo-quick">
-          <button data-odo-add="50">+50km</button>
-          <button data-odo-add="100">+100km</button>
+          <button data-odo-add="50" id="oq1">+50km</button>
+          <button data-odo-add="100" id="oq2">+100km</button>
           <button class="primary" id="odoSave">저장</button>
+        </div>
+        <button class="qedit" id="qEditBtn" aria-expanded="false">빠른 버튼 값 바꾸기</button>
+        <div class="wear-form" id="qForm" hidden>
+          <input id="q1" inputmode="numeric" placeholder="50" aria-label="빠른 추가 1">
+          <input id="q2" inputmode="numeric" placeholder="100" aria-label="빠른 추가 2">
+          <button id="qSave">적용</button>
         </div>
         <p class="sc-note">주행거리를 넣으면 아래 소모품 잔여 거리가 같이 계산돼요.</p>
       </div>
@@ -964,7 +997,7 @@ body.sheet-open .tabbar{transform:translateY(112%)}
       <div class="card scard">
         <div class="sc-head">
           <span class="sc-t">소모품 교체 주기</span>
-          <span class="sc-h">주행거리 기준</span>
+          <span class="sc-h">항목별 주기 · 기준 km</span>
         </div>
         <div id="wearList"></div>
         <div class="wear-form" id="wearForm" hidden>
@@ -1078,14 +1111,14 @@ body.sheet-open .tabbar{transform:translateY(112%)}
       </div>
 
       <div class="wage-blk">
-        <span class="wage-k">새 날짜 기본 근무시간<em>선택</em></span>
+        <span class="wage-k">기본 근무시간(고정값)<em>자동 적용</em></span>
         <div class="wage-field">
-          <input id="wageDef" inputmode="decimal" placeholder="미설정" aria-label="새 날짜 기본 근무시간">
+          <input id="wageDef" inputmode="decimal" placeholder="미설정" aria-label="기본 근무시간(고정값)">
           <span>h</span>
         </div>
       </div>
 
-      <p class="sc-note">빠른 입력은 날짜 패널의 시간 버튼 3개에 바로 바뀌어요. 기본 근무시간은 자동으로 채우지 않고, 빈 날짜를 열었을 때 원탭 채우기 버튼으로만 써요.</p>
+      <p class="sc-note">빠른 입력은 날짜 패널의 시간 버튼 3개에 바로 바뀌어요. 고정값을 정해 두면 건수를 넣은 날에 자동으로 적용되고, 그날만 다르게 바꾸면 그 날짜에만 저장돼요. 빈 날짜는 건드리지 않아요.</p>
     </div>
 
     <div class="card more-card">
@@ -1140,7 +1173,7 @@ body.sheet-open .tabbar{transform:translateY(112%)}
   <div class="modal rc-modal" role="dialog" aria-label="정산 영수증">
     <div class="m-head"><b>정산 영수증</b><button class="icon-btn" data-close="1" aria-label="닫기">✕</button></div>
     <div class="m-body rc-body">
-      <div class="rc-prev"><canvas id="rcCanvas" width="1080" height="1350"></canvas></div>
+      <div class="rc-prev"><canvas id="rcCanvas" width="1080" height="1350" style="display:none"></canvas><img id="rcImg" alt="정산 영수증 이미지"></div>
       <div class="rc-actions">
         <button class="rc-save" id="rcSave">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8v10.4"/><path d="M8.2 10.6 12 14.4l3.8-3.8"/><path d="M4.4 16.2v2.4a1.6 1.6 0 0 0 1.6 1.6h12a1.6 1.6 0 0 0 1.6-1.6v-2.4"/></svg>
@@ -1151,6 +1184,7 @@ body.sheet-open .tabbar{transform:translateY(112%)}
           공유하기
         </button>
       </div>
+      <p class="rc-hint" id="rcHint" hidden></p>
       <p class="rc-meta" id="rcMeta"></p>
     </div>
   </div>
@@ -1339,6 +1373,7 @@ var state, view, sel=null, mode='gross', expOpen=false, rateEdit=null;
 var CAR_KEY='quickflex.car.v1', PREF_KEY='quickflex.prefs.v1';
 var WAGE_KEY='quickflex.wage.v1';
 var car=null, taxRate=3.3, wkMode='gross', TAB='home';
+var wearEdit=null;
 var wage=null;
 var MIX_COLORS=['#2dd4bf','#38bdf8','#fbbf24','#fb7185','#a78bfa','#34d399','#f472b6','#facc15'];
 
@@ -1367,7 +1402,9 @@ function normalize(d){
         return {id:e.id||uid(),name:String(e.name||''),amount:Math.max(0,num(e.amount))};
       }):[];
       var hours=hround(Math.min(24,Math.max(0,fnum(day.hours))));
-      if(items.length||exps.length||hours>0) days[k]={items:items,expenses:exps,hours:hours};
+      /* hoursCustom: 그 날짜만 직접 지정한 시간인지. 예전 데이터(hours>0)는 개별 지정으로 본다. */
+      var custom=(day.hoursCustom===true)||(day.hoursCustom===undefined&&hours>0);
+      if(items.length||exps.length||hours>0) days[k]={items:items,expenses:exps,hours:hours,hoursCustom:!!custom};
     });
   }
   return {presets:presets,goal:Math.max(0,num(d.goal)||3000000),days:days,mode:d.mode==='net'?'net':'gross'};
@@ -1444,13 +1481,23 @@ function rateCmpHTML(rate,cls){
 /* ---------------- day math ---------------- */
 function dayObj(key,create){
   var d=state.days[key];
-  if(!d&&create){ d=state.days[key]={items:[],expenses:[],hours:0}; }
+  if(!d&&create){ d=state.days[key]={items:[],expenses:[],hours:0,hoursCustom:false}; }
   return d;
 }
 function dGross(k){var d=state.days[k];if(!d)return 0;var s=0;for(var i=0;i<d.items.length;i++)s+=(d.items[i].rate||0)*(d.items[i].count||0);return s;}
 function dCount(k){var d=state.days[k];if(!d)return 0;var s=0;for(var i=0;i<d.items.length;i++)s+=(d.items[i].count||0);return s;}
 function dExp(k){var d=state.days[k];if(!d)return 0;var s=0;for(var i=0;i<d.expenses.length;i++)s+=(d.expenses[i].amount||0);return s;}
-function dHours(k){var d=state.days[k];return (d&&d.hours)||0;}
+function dHoursAuto(k){
+  var d=state.days[k];
+  if(!d||d.hoursCustom) return false;
+  return !!(wage&&wage.defHours>0&&(dCount(k)>0||dGross(k)>0));
+}
+function dHours(k){
+  var d=state.days[k]; if(!d) return 0;
+  if(d.hoursCustom) return d.hours||0;
+  if(dHoursAuto(k)) return wage.defHours;
+  return d.hours||0;
+}
 
 function monthAgg(y,m){
   var pre=y+'-'+pad(m+1)+'-',g=0,e=0,c=0,dd=0,h=0;
@@ -1771,15 +1818,33 @@ function renderPanel(){
 function updateHoursUI(){
   var inp=$('[data-hours]'); if(!inp) return;
   var h=sel?dHours(sel):0;
+  var auto=!!(sel&&dHoursAuto(sel));
+  var day=sel?state.days[sel]:null;
+  var custom=!!(day&&day.hoursCustom);
   if(document.activeElement!==inp) inp.value=h>0?fmtH(h):'';
+  inp.classList.toggle('auto',auto);
   Array.prototype.forEach.call(document.querySelectorAll('.hrs-quick [data-hset]'),function(b){
     b.classList.toggle('on',h>0&&Math.abs(h-parseFloat(b.getAttribute('data-hset')))<0.001);
   });
+  var hint=$('#hrsHint');
+  if(hint){
+    hint.classList.toggle('auto',auto);
+    hint.classList.toggle('custom',custom&&!auto);
+    if(auto) hint.textContent='고정 '+fmtH(wage.defHours)+'시간 자동 적용';
+    else if(custom) hint.textContent='이 날짜만 개별 적용';
+    else hint.textContent='넣으면 실질 시급이 나와요';
+  }
   var df=$('#hrsDef');
   if(df){
-    var show=!!(sel&&!(h>0)&&wage.defHours>0);
+    var show=!!(sel&&!custom&&!(h>0)&&wage.defHours>0);
     df.hidden=!show;
     if(show) df.textContent='기본 '+fmtH(wage.defHours)+'시간 채우기';
+  }
+  var rv=$('#hrsRevert');
+  if(rv){
+    var showR=!!(sel&&custom&&wage.defHours>0);
+    rv.hidden=!showR;
+    if(showR) rv.textContent='↺ 고정값('+fmtH(wage.defHours)+'h)';
   }
 }
 function renderHrsQuick(){
@@ -1794,7 +1859,21 @@ function setHours(v){
   var h=hround(Math.max(0,Math.min(24,v)));
   var d=dayObj(sel,true);
   d.hours=h;
+  d.hoursCustom=true;          /* 이 날짜만 개별 시간 (설정의 고정값은 그대로) */
   if(!d.items.length&&!d.expenses.length&&!(h>0)) delete state.days[sel];
+  save();
+  updateHoursUI();
+  updatePanelTotals();
+  renderHero();
+  renderCalendar();
+}
+function revertHours(){
+  if(!sel) return;
+  var d=state.days[sel];
+  if(!d) return;
+  d.hours=0;
+  d.hoursCustom=false;         /* 그날만 고정값으로 되돌리기 */
+  if(!d.items.length&&!d.expenses.length) delete state.days[sel];
   save();
   updateHoursUI();
   updatePanelTotals();
@@ -1850,6 +1929,7 @@ function refresh(){
   save();
   updateRowAmounts();
   updatePanelTotals();
+  updateHoursUI();
   renderHero();
   renderCalendar();
   if(TAB==='stats') renderStats();
@@ -2039,6 +2119,7 @@ function bind(){
   hrsBox.addEventListener('click',function(e){
     if(!sel) return;
     var t=e.target, step=t.getAttribute('data-hstep'), set=t.getAttribute('data-hset');
+    if(t.hasAttribute('data-hrevert')){ revertHours(); return; }
     if(t.hasAttribute('data-hdef')){ if(wage.defHours>0) setHours(wage.defHours); return; }
     if(step!==null&&step!==undefined){
       setHours(dHours(sel)+parseFloat(step));
@@ -2060,7 +2141,11 @@ function bind(){
     setHours(fnum(v));
   });
   hrsBox.addEventListener('focusout',function(e){
-    if(e.target.hasAttribute('data-hours')) setHours(fnum(e.target.value));
+    if(!e.target.hasAttribute('data-hours')) return;
+    var v=fnum(e.target.value);
+    /* 고정값이 적용된 날을 건드리지 않고 나갔으면 개별 지정으로 바꾸지 않음 */
+    if(sel&&dHoursAuto(sel)&&Math.abs(v-wage.defHours)<0.001) return;
+    setHours(v);
   });
 
   $('#expHead').addEventListener('click',function(){
@@ -2230,6 +2315,7 @@ function wageChanged(){
   renderHero();
   if(sel) updatePanelTotals();
   if(TAB==='stats') renderStats();
+  renderCalendar();
   updateHoursUI();
 }
 function bindWage(){
@@ -2275,13 +2361,13 @@ function bindWage(){
     v=v.slice(0,5);
     if(v!==e.target.value) e.target.value=v;
     wage.defHours=hround(Math.min(24,fnum(v)));
-    saveWage(); updateHoursUI();
+    saveWage(); wageChanged();
   });
   df.addEventListener('blur',function(e){
     var n=hround(Math.min(24,fnum(e.target.value)));
     wage.defHours=n; saveWage();
     e.target.value=n>0?fmtH(n):'';
-    updateHoursUI();
+    wageChanged();
   });
 }
 
@@ -2495,10 +2581,53 @@ function drawReceipt(a,y,m){
 }
 
 function receiptName(){ return '퀵플렉스-정산-'+view.y+'-'+pad(view.m+1)+'.png'; }
+function isIOS(){
+  var ua=navigator.userAgent||'';
+  if(/iPad|iPhone|iPod/.test(ua)) return true;
+  return navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+}
+function isStandalone(){
+  try{ if(window.navigator.standalone===true) return true;
+    if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches) return true;
+  }catch(e){}
+  return false;
+}
+function canShareFiles(){
+  try{
+    if(!navigator.share||!navigator.canShare) return false;
+    var f=new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'});
+    return !!navigator.canShare({files:[f]});
+  }catch(e){ return false; }
+}
+function rcHint(text){
+  var el=$('#rcHint');
+  if(!el) return;
+  if(!text){ el.hidden=true; el.innerHTML=''; return; }
+  el.innerHTML=text;
+  el.hidden=false;
+}
+function rcImage(){
+  var cv=$('#rcCanvas'), img=$('#rcImg');
+  if(!cv||!img) return null;
+  try{
+    if(!img.getAttribute('src')) img.src=cv.toDataURL('image/png');
+    return img;
+  }catch(e){ return null; }
+}
 function openReceipt(){
   var a=monthData(view.y,view.m);
   if(!a.count&&!a.gross&&!a.hours&&!a.exp){ toast('이번 달 기록이 없어요'); return; }
+  var img=$('#rcImg');
+  if(img) img.removeAttribute('src');
   drawReceipt(a,view.y,view.m);
+  rcImage();
+  if(isIOS()){
+    rcHint(isStandalone()
+      ? '이미지를 <b>꾹 누르면 “사진에 저장”</b>이 떠요. 안 보이면 <b>공유하기</b>를 눌러주세요.'
+      : '이미지를 <b>꾹 누르면 “사진에 저장”</b>이 떠요. 안 되면 <b>공유하기 → 이미지 저장</b>을 눌러주세요.');
+  }else{
+    rcHint(null);
+  }
   var meta=$('#rcMeta');
   if(meta){
     meta.textContent=(view.y)+'년 '+(view.m+1)+'월 · '+won(a.count)+'건 · 근무 '+(a.hours>0?fmtH(a.hours)+'시간':'미입력')+' · 1080×1350 PNG';
@@ -2518,14 +2647,36 @@ function downloadBlob(blob,name){
   setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },4000);
 }
 function saveReceipt(){
-  var cv=$('#rcCanvas');
-  try{
-    var url=cv.toDataURL('image/png');
-    var a=document.createElement('a');
-    a.href=url; a.download=receiptName();
-    document.body.appendChild(a); a.click(); a.remove();
-    toast('이미지를 저장했어요');
-  }catch(e){ toast('이미지를 만들 수 없어요'); }
+  var name=receiptName(), blob;
+  try{ blob=canvasBlob(); }catch(e){ blob=null; }
+  if(!blob){ toast('이미지를 만들 수 없어요'); return; }
+
+  /* 아이폰: <a download>가 막히므로 공유 시트(이미지 저장)를 먼저 시도 */
+  if(isIOS()&&canShareFiles()){
+    var file=null;
+    try{ file=new File([blob],name,{type:'image/png'}); }catch(e){ file=null; }
+    if(file){
+      try{
+        navigator.share({files:[file],title:'퀵플렉스 정산 영수증',text:(view.y)+'년 '+(view.m+1)+'월 정산 영수증'})
+          .then(function(){ toast('이미지를 저장했어요'); })
+          .catch(function(err){
+            if(err&&err.name==='AbortError') return;
+            iosSaveFallback(blob,name);
+          });
+        return;
+      }catch(e){ /* 아래 폴백 */ }
+    }
+  }
+  if(isIOS()){ iosSaveFallback(blob,name); return; }
+
+  downloadBlob(blob,name);
+  toast('이미지를 저장했어요');
+}
+function iosSaveFallback(blob,name){
+  try{ downloadBlob(blob,name); }catch(e){}
+  rcImage();
+  rcHint('이미지를 <b>꾹 눌러 “사진에 저장”</b>을 눌러주세요. 안 보이면 <b>공유하기 → 이미지 저장</b>을 눌러주세요.');
+  toast('이미지를 꾹 눌러 저장해 주세요');
 }
 function canvasBlob(){
   var cv=$('#rcCanvas');
@@ -2555,6 +2706,7 @@ function shareReceipt(){
       return;
     }
   }
+  if(isIOS()){ iosSaveFallback(blob,name); return; }
   downloadBlob(blob,name);
   toast('공유를 지원하지 않아 이미지로 저장했어요');
 }
@@ -2693,8 +2845,12 @@ function renderStats(){
 }
 
 /* ---------------- car ---------------- */
+function clampStep(v,fb){
+  var n=Math.round(num(v));
+  return (n>=1&&n<=9999)?n:fb;
+}
 function defaultCar(){
-  return {odo:0,items:[
+  return {odo:0,q1:50,q2:100,items:[
     {id:'eo',name:'엔진오일',cycle:10000,last:0},
     {id:'ti',name:'타이어 위치교환',cycle:40000,last:0},
     {id:'bp',name:'브레이크 패드',cycle:30000,last:0},
@@ -2712,7 +2868,7 @@ function normalizeCar(d){
     return {id:l.id||uid(),date:/^\d{4}-\d{2}-\d{2}$/.test(l.date)?l.date:'',
       type:String(l.type||'기타'),amount:Math.max(0,num(l.amount)),memo:String(l.memo||'')};
   }):[];
-  return {odo:Math.max(0,num(d.odo)),items:items,logs:logs};
+  return {odo:Math.max(0,num(d.odo)),q1:clampStep(d.q1,50),q2:clampStep(d.q2,100),items:items,logs:logs};
 }
 function loadCar(){
   try{
@@ -2744,6 +2900,10 @@ function renderCar(){
   var sv=$('#odoSaved');
   if(sv) sv.textContent=odo?('저장 '+won(odo)+'km'):'아직 입력 전';
 
+  var b1=$('#oq1'), b2=$('#oq2');
+  if(b1){ b1.textContent='+'+won(car.q1)+'km'; b1.setAttribute('data-odo-add',car.q1); }
+  if(b2){ b2.textContent='+'+won(car.q2)+'km'; b2.setAttribute('data-odo-add',car.q2); }
+
   var list=$('#wearList');
   if(list){
     list.innerHTML=car.items.length?car.items.map(function(it){
@@ -2753,14 +2913,24 @@ function renderCar(){
       var st=pct>=100?'w-over':(pct>=80?'w-warn':'w-ok');
       var tc=pct>=100?'over':(pct>=80?'warn':'');
       var remTxt=rem>=0?('남은 '+won(rem)+'km'):('초과 '+won(-rem)+'km');
+      var editing=wearEdit===it.id;
+      var metaTitle='주기 '+won(it.cycle)+'km · 마지막 교체 '+(it.last?won(it.last)+'km':'미입력');
       return '<div class="wear" data-id="'+it.id+'">'+
         '<div class="wear-top"><span class="wear-n">'+esc(it.name)+'</span>'+
-        '<span class="wear-c">'+won(it.cycle)+'km 주기</span>'+
+        '<span class="wear-c" title="'+escAttr(metaTitle)+'">'+won(it.cycle)+'km 주기</span>'+
+        '<button class="wear-editbtn'+(editing?' on':'')+'" data-wedit aria-label="'+escAttr(it.name)+' 설정 수정" aria-expanded="'+(editing?'true':'false')+'">✎</button>'+
         '<button class="wear-del" data-wdel aria-label="삭제">✕</button></div>'+
         '<div class="bar wear-bar"><i class="'+st+'" style="width:'+Math.min(100,Math.round(pct))+'%"></i></div>'+
         '<div class="wear-bot"><span class="wear-rem '+tc+'">'+remTxt+'</span>'+
         '<span class="wear-pct '+tc+'">'+Math.round(pct)+'%</span>'+
-        '<button class="wear-done" data-wdone>교체 완료</button></div></div>';
+        '<button class="wear-done" data-wdone>교체 완료</button></div>'+
+        (editing?'<div class="wear-edit">'+
+          '<div class="we-row"><span>이름</span><input data-wname value="'+escAttr(it.name)+'" aria-label="소모품 이름"></div>'+
+          '<div class="we-row"><span>교체 주기</span><input data-wcycle inputmode="numeric" value="'+it.cycle+'" aria-label="교체 주기 km"><em>km</em></div>'+
+          '<div class="we-row" style="margin-bottom:0"><span>마지막 교체</span><input data-wlast inputmode="numeric" value="'+(it.last||0)+'" aria-label="마지막 교체 주행거리 km"><em>km</em></div>'+
+          '<div class="we-btns"><button class="we-save" data-wsave>저장</button><button class="we-cancel" data-wcancel>취소</button></div>'+
+        '</div>':'')+
+        '</div>';
     }).join(''):'<p class="sc-note" style="margin:0">항목이 없어요. 아래에서 추가해 보세요.</p>';
   }
 
@@ -2819,6 +2989,30 @@ function bindCar(){
   });
   odo.addEventListener('change',function(e){ setOdo(num(e.target.value),true); });
   $('#odoSave').addEventListener('click',function(){ setOdo(num(odo.value),false); });
+  var qBtn=$('#qEditBtn'), qForm=$('#qForm');
+  if(qBtn&&qForm){
+    qBtn.addEventListener('click',function(){
+      var on=qForm.hidden;
+      qForm.hidden=!on;
+      qBtn.setAttribute('aria-expanded',on?'true':'false');
+      if(on){ $('#q1').value=car.q1; $('#q2').value=car.q2; $('#q1').focus(); if($('#q1').select) $('#q1').select(); }
+    });
+    ['#q1','#q2'].forEach(function(sel){
+      var el=$(sel);
+      if(!el) return;
+      el.addEventListener('input',function(e){
+        var v=e.target.value.replace(/[^\d]/g,'').slice(0,4);
+        if(v!==e.target.value) e.target.value=v;
+      });
+    });
+    $('#qSave').addEventListener('click',function(){
+      var a=Math.round(num($('#q1').value)), b=Math.round(num($('#q2').value));
+      if(!(a>=1)||!(b>=1)){ toast('1km 이상 값을 넣어 주세요'); return; }
+      car.q1=Math.min(9999,a); car.q2=Math.min(9999,b);
+      saveCar(); renderCar(); qForm.hidden=true; qBtn.setAttribute('aria-expanded','false');
+      toast('빠른 버튼을 +'+car.q1+'km · +'+car.q2+'km로 바꿨어요');
+    });
+  }
   Array.prototype.forEach.call(document.querySelectorAll('[data-odo-add]'),function(b){
     b.addEventListener('click',function(){
       var d=parseInt(b.getAttribute('data-odo-add'),10)||0;
@@ -2834,13 +3028,55 @@ function bindCar(){
     var id=row.getAttribute('data-id');
     var it=car.items.filter(function(x){return x.id===id;})[0];
     if(!it) return;
+    if(t.hasAttribute('data-wedit')){
+      wearEdit=(wearEdit===id)?null:id;
+      renderCar();
+      var fi=$('#wearList .wear[data-id="'+id+'"] [data-wname]');
+      if(fi){ fi.focus(); if(fi.select) fi.select(); }
+      return;
+    }
+    if(t.hasAttribute('data-wcancel')){
+      wearEdit=null; renderCar(); return;
+    }
+    if(t.hasAttribute('data-wsave')){
+      var nmEl=row.querySelector('[data-wname]'), cyEl=row.querySelector('[data-wcycle]'), lsEl=row.querySelector('[data-wlast]');
+      var name=nmEl?nmEl.value.trim():'';
+      var cycle=Math.round(num(cyEl?cyEl.value:0));
+      var last=Math.round(num(lsEl?lsEl.value:0));
+      if(!name){ toast('이름을 넣어 주세요'); if(nmEl) nmEl.focus(); return; }
+      if(!(cycle>=100)){ toast('교체 주기는 100km 이상으로 넣어 주세요'); if(cyEl) cyEl.focus(); return; }
+      it.name=name.slice(0,24);
+      it.cycle=Math.min(999999,cycle);
+      it.last=Math.min(9999999,Math.max(0,last));
+      wearEdit=null; saveCar(); renderCar();
+      toast(it.name+' 설정을 저장했어요');
+      return;
+    }
     if(t.hasAttribute('data-wdone')){
       it.last=car.odo||0; saveCar(); renderCar();
       toast(it.name+' · 교체 완료로 기록했어요');
     }else if(t.hasAttribute('data-wdel')){
+      if(wearEdit===id) wearEdit=null;
       car.items=car.items.filter(function(x){return x.id!==id;});
       saveCar(); renderCar(); toast('항목을 지웠어요');
     }
+  });
+  $('#wearList').addEventListener('input',function(e){
+    var t=e.target;
+    if(!t.hasAttribute) return;
+    if(t.hasAttribute('data-wcycle')||t.hasAttribute('data-wlast')){
+      var v=t.value.replace(/[^\d]/g,'').slice(0,7);
+      if(v!==t.value) t.value=v;
+    }
+  });
+  $('#wearList').addEventListener('keydown',function(e){
+    if(e.key!=='Enter') return;
+    var t=e.target;
+    if(!t.closest||!t.closest('.wear-edit')) return;
+    e.preventDefault();
+    var row=t.closest('.wear');
+    var btn=row?row.querySelector('[data-wsave]'):null;
+    if(btn) btn.click();
   });
   $('#wearAddBtn').addEventListener('click',function(){
     var f=$('#wearForm');
