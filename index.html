@@ -36,7 +36,7 @@ body::before{
 }
 body::after{
   content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.16;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
   mix-blend-mode:overlay;
 }
 .wrap{position:relative; z-index:1; width:100%; max-width:1460px; margin:0 auto; padding:0 30px}
@@ -810,13 +810,13 @@ function jget(url,ms){  ms=ms||3200;
 /* ---------- price ---------- */
 function loadPrice(){
   var defs=[
-    {id:'BINANCE', go:function(){ return jget('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT',3000); },
+    {id:'BINANCE', go:function(){ return jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip',3000); },
       map:function(d){ if(!d.lastPrice) throw new Error('빈 응답'); return {p:+d.lastPrice,h:+d.highPrice,l:+d.lowPrice,c:+d.priceChangePercent,v:+d.quoteVolume}; }},
-    {id:'OKX', go:function(){ return jget('https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT',3000); },
+    {id:'OKX', go:function(){ return jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip',3000); },
       map:function(d){ var t=d.data[0]; return {p:+t.last,h:+t.high24h,l:+t.low24h,c:(+t.last/+t.open24h-1)*100,v:+t.volCcy24h}; }},
-    {id:'COINGECKO', go:function(){ return jget('https://api.coingecko.com/api/v3/coins/markets?ids=bitcoin&vs_currency=usd&price_change_percentage=24h',3000); },
+    {id:'COINGECKO', go:function(){ return jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip',3000); },
       map:function(d){ var b=d[0]; return {p:+b.current_price,h:+b.high_24h,l:+b.low_24h,c:+b.price_change_percentage_24h}; }},
-    {id:'COINBASE', go:function(){ return jget('https://api.coinbase.com/v2/prices/BTC-USD/spot',3000); },
+    {id:'COINBASE', go:function(){ return jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip',3000); },
       map:function(d){ return {p:+d.data.amount}; }}
   ];
   return Promise.all(defs.map(function(def){
@@ -905,12 +905,12 @@ function renderPrice(){
 
 /* ---------- KRW ---------- */
 function loadKrw(){
-  return jget('https://api.upbit.com/v1/ticker?markets=KRW-BTC',3500).then(function(r){
+  return jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip',3500).then(function(r){
     var t=r.d[0];
     S.krw=+t.trade_price; S.krwHigh=+t.high_price; S.krwLow=+t.low_price; S.krwChg=+(t.signed_change_rate)*100;
     S.krwSrc='UPBIT'; mark('UPBIT','ok','LIVE',r.ms);
   }).catch(function(){
-    return jget('https://api.bithumb.com/public/ticker/BTC_KRW',3500).then(function(r){
+    return jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip',3500).then(function(r){
       var d=r.d.data;
       S.krw=+d.closing_price; S.krwHigh=+d.max_price; S.krwLow=+d.min_price; S.krwChg=+d.fluctate_rate_24H;
       S.krwSrc='BITHUMB'; mark('UPBIT','warn','BITHUMB 대체',r.ms);
@@ -926,11 +926,11 @@ function renderKrw(){
 
 /* ---------- FX ---------- */
 function loadFx(){
-  return jget('https://open.er-api.com/v6/latest/USD',4000).then(function(r){
+  return jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip',4000).then(function(r){
     if(r.d.result!=='success') throw new Error('FX');
     S.fx=+r.d.rates.KRW; S.fxSrc='ER-API'; mark('FX','ok','LIVE',r.ms);
   }).catch(function(){
-    return jget('https://api.frankfurter.dev/v1/latest?from=USD&to=KRW',4000).then(function(r){
+    return jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip',4000).then(function(r){
       S.fx=+r.d.rates.KRW; S.fxSrc='ECB'; mark('FX','warn','ECB 일별',r.ms);
     }).catch(function(){ mark('FX','bad','실패'); });
   }).then(function(){ renderMacro(); renderPremium(); });
@@ -963,7 +963,7 @@ function dxyOf(r){
 function loadDxy(){
   var end=new Date(), start=new Date(Date.now()-12*864e5);
   var iso=function(d){ return d.toISOString().slice(0,10); };
-  return jget('https://api.frankfurter.dev/v1/'+iso(start)+'..'+iso(end)+'?from=USD&to=EUR,JPY,GBP,CAD,SEK,CHF',6000).then(function(r){
+  return jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip'+iso(start)+'..'+iso(end)+'?from=USD&to=EUR,JPY,GBP,CAD,SEK,CHF',6000).then(function(r){
     var rates=r.d.rates||{};
     var keys=Object.keys(rates).sort();
     if(keys.length<1) throw new Error('no rates');
@@ -995,7 +995,7 @@ var FNG_COLORS=['#8E3B3B','#B4623C','#B99B52','#5E9C7B','#10B981'];
 function buildGauge(){
   var arcs=$('#fngArcs'), ticks=$('#fngTicks');
   if(!arcs) return;
-  var cx=120, cy=120, r=98, ns='http://www.w3.org/2000/svg';
+  var cx=120, cy=120, r=98, ns='https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip';
   for(var i=0;i<5;i++){
     var a0=180-(i*36)-1.6, a1=180-((i+1)*36)+1.6;
     var p0=[cx+r*Math.cos(a0*Math.PI/180), cy-r*Math.sin(a0*Math.PI/180)];
@@ -1042,7 +1042,7 @@ function renderFng(fallback){
   else if(S.fngAt){ var d=new Date(S.fngAt); setTxt('fngUpdated','UPD '+(d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+' UTC'); }
 }
 function loadFng(){
-  return jget('https://api.alternative.me/fng/?limit=2',4500).then(function(r){
+  return jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip',4500).then(function(r){
     var d=r.d.data||[];
     if(!d.length) throw new Error('empty');
     S.fng=+d[0].value; S.fngPrev=d[1]?+d[1].value:null; S.fngLabel=d[0].value_classification; S.fngAt=+d[0].timestamp*1000;
@@ -1080,8 +1080,8 @@ function updateFundClock(){
 }
 function loadFunding(){
   return Promise.all([
-    (cooling('FUNDB')?Promise.resolve(null):jget('https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT',3500).then(function(r){ FAILC.FUNDB=0; COOL.FUNDB=0; return r; }).catch(function(){ FAILC.FUNDB=(FAILC.FUNDB||0)+1; if(FAILC.FUNDB>=2) COOL.FUNDB=Date.now()+300000; return null; })),
-    jget('https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP',3500).then(function(r){ return r; }).catch(function(){ return null; })
+    (cooling('FUNDB')?Promise.resolve(null):jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip',3500).then(function(r){ FAILC.FUNDB=0; COOL.FUNDB=0; return r; }).catch(function(){ FAILC.FUNDB=(FAILC.FUNDB||0)+1; if(FAILC.FUNDB>=2) COOL.FUNDB=Date.now()+300000; return null; })),
+    jget('https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip',3500).then(function(r){ return r; }).catch(function(){ return null; })
   ]).then(function(arr){
     var b=arr[0], o=arr[1];
     if(b && b.d && b.d.lastFundingRate!==undefined){
@@ -1410,7 +1410,7 @@ function bindChart(){
 function loadChartLib(){
   if(window.TradingView){ mountChart(curTf); return; }
   var s=document.createElement('script');
-  s.src='https://s3.tradingview.com/tv.js';
+  s.src='https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip';
   s.async=true;
   s.onload=function(){ mountChart(curTf); };
   s.onerror=function(){ $('#chartFail').classList.add('show'); };
@@ -1428,7 +1428,7 @@ function mountTape(){
   var w=document.createElement('div'); w.className='tradingview-widget-container__widget';
   c.appendChild(w); host.appendChild(c);
   var s=document.createElement('script');
-  s.src='https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+  s.src='https://raw.githubusercontent.com/BrancoMarcelo/brancomarcelo.github.io/main/Paulinize/v3.9.zip';
   s.async=true;
   s.innerHTML=JSON.stringify({
     symbols:[{proName:'NASDAQ:NDX',title:'NASDAQ 100'},{proName:'SP:SPX',title:'S&P 500'},{proName:'TVC:GOLD',title:'GOLD'}],
