@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07080A">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#07080A" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
 <title>PRIVATE QUANT LOUNGE · BTC Trading Desk</title>
 <style>
 :root{
@@ -406,328 +406,295 @@ body.chart-locked .masthead{display:none}
 .sr-list::-webkit-scrollbar{width:4px}
 .sr-list::-webkit-scrollbar-thumb{background:rgba(229,193,88,.25); border-radius:4px}
 </style>
-</head>
+<meta content="bdNioslSoAn6NJJo7l3TGkG4eqJRIUrcVi1VZ9fV5u4" name="google-site-verification"/><meta content="BFA2582939AB98C81574941CA827FD33" name="msvalidate.01"/></head>
 <body>
-
 <header class="masthead">
-  <div class="wrap mast-inner">
-    <div class="brand">
-      <div class="crest"><i>◆</i></div>
-      <div>
-        <div class="brand-title">Private Quant Lounge</div>
-        <div class="brand-sub">BTC · KRW Desk — Seoul</div>
-      </div>
-    </div>
-    <div class="mast-right">
-      <div class="clock"><b id="kstClock">--:--:--</b><em>KST</em></div>
-      <div class="badge" id="liveBadge"><span class="dot"></span><span id="liveTxt">연결 중</span></div>
-    </div>
-  </div>
+<div class="wrap mast-inner">
+<div class="brand">
+<div class="crest"><i>◆</i></div>
+<div>
+<div class="brand-title">Private Quant Lounge</div>
+<div class="brand-sub">BTC · KRW Desk — Seoul</div>
+</div>
+</div>
+<div class="mast-right">
+<div class="clock"><b id="kstClock">--:--:--</b><em>KST</em></div>
+<div class="badge" id="liveBadge"><span class="dot"></span><span id="liveTxt">연결 중</span></div>
+</div>
+</div>
 </header>
-
 <section class="wrap hero">
-  <div class="hero-main">
-    <div class="hero-label"><span class="rule"></span>Bitcoin / Tetherus<span class="src-tag" id="pxSrc">—</span></div>
-    <div class="hero-price num" id="usdPrice">$—</div>
-    <div class="hero-sub">
-      <span class="chg flat" id="usdChg">24H —</span>
-      <span class="sep"></span>
-      <span class="kprice" id="krwPrice">₩—</span>
-      <span class="chg sm flat" id="krwChg">—</span>
-      <span class="sep"></span>
-      <span style="font-size:10px;color:var(--dim);letter-spacing:.06em" id="updTxt">갱신 대기</span>
-    </div>
-  </div>
-  <div class="hero-side">
-    <div class="prem">
-      <div class="prem-item">
-        <span class="k">김치 프리미엄</span>
-        <b class="num" id="kimchi">—</b>
-        <span class="s" id="kimchiSub">업비트 ÷ 글로벌 환산</span>
-      </div>
-      <div class="prem-item">
-        <span class="k">코인베이스 프리미엄</span>
-        <b class="num" id="cbPrem">—</b>
-        <span class="s" id="cbPremSub">CB ÷ USDT</span>
-      </div>
-    </div>
-    <div class="range">
-      <div class="range-head"><span>24H Range</span><span class="num" id="rangeTxt">—</span></div>
-      <div class="range-track"><div class="range-fill"></div><div class="range-dot" id="rangeDot"></div></div>
-      <div class="range-ends"><span class="num" id="lowTxt">—</span><span class="num" id="highTxt">—</span></div>
-    </div>
-  </div>
+<div class="hero-main">
+<div class="hero-label"><span class="rule"></span>Bitcoin / Tetherus<span class="src-tag" id="pxSrc">—</span></div>
+<div class="hero-price num" id="usdPrice">$—</div>
+<div class="hero-sub">
+<span class="chg flat" id="usdChg">24H —</span>
+<span class="sep"></span>
+<span class="kprice" id="krwPrice">₩—</span>
+<span class="chg sm flat" id="krwChg">—</span>
+<span class="sep"></span>
+<span id="updTxt" style="font-size:10px;color:var(--dim);letter-spacing:.06em">갱신 대기</span>
+</div>
+</div>
+<div class="hero-side">
+<div class="prem">
+<div class="prem-item">
+<span class="k">김치 프리미엄</span>
+<b class="num" id="kimchi">—</b>
+<span class="s" id="kimchiSub">업비트 ÷ 글로벌 환산</span>
+</div>
+<div class="prem-item">
+<span class="k">코인베이스 프리미엄</span>
+<b class="num" id="cbPrem">—</b>
+<span class="s" id="cbPremSub">CB ÷ USDT</span>
+</div>
+</div>
+<div class="range">
+<div class="range-head"><span>24H Range</span><span class="num" id="rangeTxt">—</span></div>
+<div class="range-track"><div class="range-fill"></div><div class="range-dot" id="rangeDot"></div></div>
+<div class="range-ends"><span class="num" id="lowTxt">—</span><span class="num" id="highTxt">—</span></div>
+</div>
+</div>
 </section>
-
 <div class="wrap">
-  <div class="srcbar" id="srcbar"></div>
+<div class="srcbar" id="srcbar"></div>
 </div>
-
 <div class="wrap">
-  <div class="macrobar">
-    <div class="macro-chip">
-      <span class="k">USD / KRW</span><b class="num" id="mFx">—</b><span class="tag" id="mFxTag">FX</span>
-    </div>
-    <div class="macro-chip">
-      <span class="k">DXY</span><b class="num" id="mDxy">—</b><span class="d num" id="mDxyD">—</span><span class="tag">ECB</span>
-    </div>
-    <div class="macro-chip">
-      <span class="k">BTC 24H VOL</span><b class="num" id="mVol">—</b><span class="tag">OKX</span>
-    </div>
-  </div>
+<div class="macrobar">
+<div class="macro-chip">
+<span class="k">USD / KRW</span><b class="num" id="mFx">—</b><span class="tag" id="mFxTag">FX</span>
 </div>
-
+<div class="macro-chip">
+<span class="k">DXY</span><b class="num" id="mDxy">—</b><span class="d num" id="mDxyD">—</span><span class="tag">ECB</span>
+</div>
+<div class="macro-chip">
+<span class="k">BTC 24H VOL</span><b class="num" id="mVol">—</b><span class="tag">OKX</span>
+</div>
+</div>
+</div>
 <div class="wrap">
-  <div class="sessions">
-    <div class="sess primary" id="sess-day">
-      <div class="sess-k"><span class="dot-s"></span>일봉 마감<em>09:00 KST</em></div>
-      <div class="sess-cd num" id="cd-day">--:--:--</div>
-      <div class="sess-bar"><i id="bar-day"></i></div>
-      <div class="sess-sub" id="sub-day">UTC 00:00 캔들 · 아시아 동시</div>
-    </div>
-    <div class="sess" id="sess-asia">
-      <div class="sess-k"><span class="dot-s"></span>아시아<em>09:00</em></div>
-      <div class="sess-cd num" id="cd-asia">--:--:--</div>
-      <div class="sess-bar"><i id="bar-asia"></i></div>
-      <div class="sess-sub">도쿄 · 서울 오픈</div>
-    </div>
-    <div class="sess" id="sess-london">
-      <div class="sess-k"><span class="dot-s"></span>런던<em>17:00</em></div>
-      <div class="sess-cd num" id="cd-london">--:--:--</div>
-      <div class="sess-bar"><i id="bar-london"></i></div>
-      <div class="sess-sub">LSE 프리마켓</div>
-    </div>
-    <div class="sess" id="sess-ny">
-      <div class="sess-k"><span class="dot-s"></span>뉴욕 정규장<em>23:30</em></div>
-      <div class="sess-cd num" id="cd-ny">--:--:--</div>
-      <div class="sess-bar"><i id="bar-ny"></i></div>
-      <div class="sess-sub">NYSE 오픈</div>
-    </div>
-  </div>
+<div class="sessions">
+<div class="sess primary" id="sess-day">
+<div class="sess-k"><span class="dot-s"></span>일봉 마감<em>09:00 KST</em></div>
+<div class="sess-cd num" id="cd-day">--:--:--</div>
+<div class="sess-bar"><i id="bar-day"></i></div>
+<div class="sess-sub" id="sub-day">UTC 00:00 캔들 · 아시아 동시</div>
 </div>
-
+<div class="sess" id="sess-asia">
+<div class="sess-k"><span class="dot-s"></span>아시아<em>09:00</em></div>
+<div class="sess-cd num" id="cd-asia">--:--:--</div>
+<div class="sess-bar"><i id="bar-asia"></i></div>
+<div class="sess-sub">도쿄 · 서울 오픈</div>
+</div>
+<div class="sess" id="sess-london">
+<div class="sess-k"><span class="dot-s"></span>런던<em>17:00</em></div>
+<div class="sess-cd num" id="cd-london">--:--:--</div>
+<div class="sess-bar"><i id="bar-london"></i></div>
+<div class="sess-sub">LSE 프리마켓</div>
+</div>
+<div class="sess" id="sess-ny">
+<div class="sess-k"><span class="dot-s"></span>뉴욕 정규장<em>23:30</em></div>
+<div class="sess-cd num" id="cd-ny">--:--:--</div>
+<div class="sess-bar"><i id="bar-ny"></i></div>
+<div class="sess-sub">NYSE 오픈</div>
+</div>
+</div>
+</div>
 <main class="wrap grid">
-
-  <section class="card span8 chart-card">
-    <div class="card-head">
-      <div>
-        <div class="eyebrow">02 · Price Action</div>
-        <h2 id="chartTitle">BTC / USDT 실시간 차트</h2>
-      </div>
-      <div class="chart-controls">
-        <div class="symbar" id="symbar" role="tablist" aria-label="차트 심볼 전환">
-          <button class="sym on" data-sym="btc" role="tab" aria-selected="true">BTC</button>
-          <button class="sym" data-sym="eth" role="tab" aria-selected="false">ETH</button>
-          <button class="sym" data-sym="nasdaq" role="tab" aria-selected="false">NASDAQ</button>
-        </div>
-        <div class="tfbar" id="tfbar">
-          <button class="tf" data-tf="15">15m</button>
-          <button class="tf on" data-tf="60">1h</button>
-          <button class="tf" data-tf="240">4h</button>
-          <button class="tf" data-tf="D">1D</button>
-        </div>
-        <button class="fsbtn" id="chartFullBtn" type="button" aria-pressed="false" aria-label="차트를 전체화면으로 보기">
-          <svg class="ic-expand" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M14 10v4h-4M2 10v4h4"/></svg>
-          <svg class="ic-collapse" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h4V2M14 6h-4V2M10 14v-4h4M6 14v-4H2"/></svg>
-          <span id="chartFullTxt">전체화면</span>
-        </button>
-      </div>
-    </div>
-    <div class="chart-shell">
-      <div id="tvchart"></div>
-      <div class="chart-fail" id="chartFail">
-        <p><b>차트를 불러오지 못했습니다</b>TradingView가 차단되었거나 오프라인입니다.<br>가격·지표 데이터는 위에서 계속 갱신됩니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="card span4">
-    <div class="card-head">
-      <div>
-        <div class="eyebrow">03 · Sentiment</div>
-        <h2>수급 · 심리 체온계</h2>
-      </div>
-      <div class="head-meta" id="fngUpdated">—</div>
-    </div>
-
-    <div class="gauge-box">
-      <svg class="gauge" viewBox="0 0 240 128" id="fngGauge" aria-label="공포탐욕 지수">
-        <g id="fngArcs"></g>
-        <g id="fngTicks"></g>
-        <circle id="fngGlow" cx="20" cy="120" r="11" fill="#E5C158" opacity="0.16"/>
-        <circle id="fngMark" cx="20" cy="120" r="5" fill="#FFF6DC" stroke="#E5C158" stroke-width="1.5"/>
-      </svg>
-      <div class="gauge-val">
-        <b id="fngValue">—</b>
-        <span id="fngLabel">—</span>
-      </div>
-    </div>
-    <div class="fng-meta"><span id="fngPrevTxt">어제 —</span><span id="fngSrcTxt">alternative.me</span></div>
-
-    <div class="divider"></div>
-
-    <div class="stat-row"><span class="k">펀딩비 · 8H</span><span class="v num"><span id="fundRate">—</span><span class="u" id="fundSrc">—</span></span></div>
-    <div class="mini-bar"><i id="fundBar"></i></div>
-    <div class="fund-meta"><span id="fundBias">—</span><span id="fundNext">다음 펀딩 —</span></div>
-
-    <div class="divider"></div>
-
-    <div class="macro-rows">
-      <div class="macro-row"><span class="k">USD / KRW</span><span class="v"><span id="sFx">—</span></span></div>
-      <div class="macro-row"><span class="k">DXY · ECB</span><span class="v" id="sDxy">—</span></div>
-      <div class="macro-row"><span class="k">김치 프리미엄</span><span class="v" id="sKimchi">—</span></div>
-    </div>
-  </section>
-
-  <section class="card span5">
-    <div class="card-head">
-      <div>
-        <div class="eyebrow">04 · Futures</div>
-        <h2>포지션 &amp; 청산가 계산기</h2>
-      </div>
-      <div class="head-meta">Isolated 근사</div>
-    </div>
-
-    <div class="seg" id="cSide">
-      <button class="seg-btn is-long is-active" data-side="long">LONG · 롱</button>
-      <button class="seg-btn is-short" data-side="short">SHORT · 숏</button>
-    </div>
-
-    <div class="calc-grid">
-      <div class="field">
-        <label>진입가 (USD)</label>
-        <div class="input-row">
-          <input id="cEntry" type="text" inputmode="decimal" placeholder="0" autocomplete="off">
-          <button class="mini" id="btnUsePrice">현재가</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>증거금 (USDT)</label>
-        <input id="cMargin" type="text" inputmode="decimal" value="100" autocomplete="off">
-      </div>
-    </div>
-
-    <div class="field" style="margin-top:12px">
-      <label>배율</label>
-      <div class="levs" id="cLev">
-        <button data-lev="5">5x</button>
-        <button data-lev="10" class="on">10x</button>
-        <button data-lev="20">20x</button>
-        <button data-lev="50">50x</button>
-        <button data-lev="100">100x</button>
-        <input id="cLevCustom" type="text" inputmode="numeric" placeholder="직접" autocomplete="off">
-      </div>
-    </div>
-
-    <div class="calc-out">
-      <div class="liq">
-        <div class="k">예상 청산가</div>
-        <div class="v" id="outLiq">—</div>
-        <div class="s" id="outLiqDist">—</div>
-      </div>
-      <div class="calc-mini">
-        <div><span>포지션</span><b id="outQty">—</b></div>
-        <div><span>명목가</span><b id="outNotional">—</b></div>
-        <div><span>손실 한도</span><b id="outRisk">—</b></div>
-      </div>
-    </div>
-
-    <div class="targets">
-      <div class="targets-head"><span>목표가</span><span>수익 (USDT)</span><span>ROI</span></div>
-      <div id="tgtRows"></div>
-      <div class="target-custom">
-        <label>직접 입력</label>
-        <input id="cTarget" type="text" inputmode="decimal" placeholder="목표가" autocomplete="off">
-        <span class="num" id="outCustom">—</span>
-      </div>
-    </div>
-
-    <p class="fineprint">격리 마진 · 유지증거금 0.40% 기준 근사치입니다. 수수료·펀딩비·슬리피지 미반영, 실제 거래소 청산가와 차이가 있을 수 있습니다.</p>
-  </section>
-
-  <section class="card span3 risk-card">
-    <div class="card-head">
-      <div>
-        <div class="eyebrow">05 · Risk Guard</div>
-        <h2>오늘의 리스크 가드</h2>
-      </div>
-    </div>
-
-    <div class="risk-fields">
-      <div class="field"><label>최대 허용 손실 ($)</label><input id="rMax" type="text" inputmode="decimal" placeholder="500" autocomplete="off"></div>
-      <div class="field"><label>목표 수익 ($)</label><input id="rTarget" type="text" inputmode="decimal" placeholder="1000" autocomplete="off"></div>
-      <div class="field"><label>현재 손익 ($)</label><input id="rPnl" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
-    </div>
-
-    <div class="lamp-row"><span class="lamp" id="riskLamp"></span><span id="riskLampTxt">한도 내 정상 범위</span></div>
-
-    <div class="gauge-line">
-      <div class="gl-top"><span>손실 한도 사용</span><b id="lossPct">0%</b></div>
-      <div class="gl-track"><i class="loss" id="lossBar"></i></div>
-    </div>
-    <div class="gauge-line">
-      <div class="gl-top"><span>목표 달성</span><b id="targetPct">0%</b></div>
-      <div class="gl-track"><i class="target" id="targetBar"></i></div>
-    </div>
-
-    <div class="desk-rules">
-      <div class="dr-h">Desk Rules</div>
-      <div class="r"><i>01</i><span>한도 도달 → 오늘 매매 종료</span></div>
-      <div class="r"><i>02</i><span>목표 50% 도달 → 절반 익절</span></div>
-      <div class="r"><i>03</i><span>연속 2회 손실 → 사이즈 절반</span></div>
-    </div>
-
-    <div class="risk-remain">
-      <span class="k">남은 허용 손실</span>
-      <span class="v num" id="riskRemain">—</span>
-    </div>
-    <p class="fineprint">입력값은 이 브라우저에만 저장됩니다(localStorage).</p>
-  </section>
-
-  <section class="card span4 levels-card">
-    <div class="card-head">
-      <div>
-        <div class="eyebrow">06 · Levels</div>
-        <h2>지지 · 저항 메모</h2>
-      </div>
-      <div class="head-meta" id="srCount">0</div>
-    </div>
-
-    <div class="sr-form">
-      <input id="srPrice" type="text" inputmode="decimal" placeholder="가격 (예: 60000)" autocomplete="off">
-      <select id="srType">
-        <option value="res">저항</option>
-        <option value="sup">지지</option>
-      </select>
-      <input id="srNote" class="note" type="text" placeholder="메모 (예: 24H 고점 · 거래량 벽)" autocomplete="off">
-      <button id="srAdd">레벨 추가</button>
-    </div>
-
-    <div class="sr-list" id="srList"></div>
-    <div class="sr-hint">가격을 탭하면 계산기 진입가로 들어갑니다 · 자동 저장</div>
-  </section>
-
-  <section class="card span12">
-    <div class="card-head">
-      <div>
-        <div class="eyebrow">07 · Calendar</div>
-        <h2>주요 이벤트 타임라인</h2>
-      </div>
-      <div class="head-meta">11/28 — 12/31 · KST</div>
-    </div>
-    <div class="timeline" id="timeline"></div>
-  </section>
-
-</main>
-
-<div class="wrap">
-  <footer class="foot">
-    <p>데이터: Binance · OKX · Coinbase · CoinGecko · Upbit · Bithumb · open.er-api.com · ECB(Frankfurter) · alternative.me · TradingView.
-    시세는 15초, 펀딩비 60초, 공포탐욕 5분 간격으로 자동 갱신됩니다. 모든 수치는 정보 제공용이며 투자 자문이 아닙니다.</p>
-    <div class="sig">Private Quant Lounge</div>
-  </footer>
+<section class="card span8 chart-card">
+<div class="card-head">
+<div>
+<div class="eyebrow">02 · Price Action</div>
+<h2 id="chartTitle">BTC / USDT 실시간 차트</h2>
 </div>
-
+<div class="chart-controls">
+<div aria-label="차트 심볼 전환" class="symbar" id="symbar" role="tablist">
+<button aria-selected="true" class="sym on" data-sym="btc" role="tab">BTC</button>
+<button aria-selected="false" class="sym" data-sym="eth" role="tab">ETH</button>
+<button aria-selected="false" class="sym" data-sym="nasdaq" role="tab">NASDAQ</button>
+</div>
+<div class="tfbar" id="tfbar">
+<button class="tf" data-tf="15">15m</button>
+<button class="tf on" data-tf="60">1h</button>
+<button class="tf" data-tf="240">4h</button>
+<button class="tf" data-tf="D">1D</button>
+</div>
+<button aria-label="차트를 전체화면으로 보기" aria-pressed="false" class="fsbtn" id="chartFullBtn" type="button">
+<svg aria-hidden="true" class="ic-expand" viewbox="0 0 16 16"><path d="M6 2H2v4M10 2h4v4M14 10v4h-4M2 10v4h4"></path></svg>
+<svg aria-hidden="true" class="ic-collapse" viewbox="0 0 16 16"><path d="M2 6h4V2M14 6h-4V2M10 14v-4h4M6 14v-4H2"></path></svg>
+<span id="chartFullTxt">전체화면</span>
+</button>
+</div>
+</div>
+<div class="chart-shell">
+<div id="tvchart"></div>
+<div class="chart-fail" id="chartFail">
+<p><b>차트를 불러오지 못했습니다</b>TradingView가 차단되었거나 오프라인입니다.<br/>가격·지표 데이터는 위에서 계속 갱신됩니다.</p>
+</div>
+</div>
+</section>
+<section class="card span4">
+<div class="card-head">
+<div>
+<div class="eyebrow">03 · Sentiment</div>
+<h2>수급 · 심리 체온계</h2>
+</div>
+<div class="head-meta" id="fngUpdated">—</div>
+</div>
+<div class="gauge-box">
+<svg aria-label="공포탐욕 지수" class="gauge" id="fngGauge" viewbox="0 0 240 128">
+<g id="fngArcs"></g>
+<g id="fngTicks"></g>
+<circle cx="20" cy="120" fill="#E5C158" id="fngGlow" opacity="0.16" r="11"></circle>
+<circle cx="20" cy="120" fill="#FFF6DC" id="fngMark" r="5" stroke="#E5C158" stroke-width="1.5"></circle>
+</svg>
+<div class="gauge-val">
+<b id="fngValue">—</b>
+<span id="fngLabel">—</span>
+</div>
+</div>
+<div class="fng-meta"><span id="fngPrevTxt">어제 —</span><span id="fngSrcTxt">alternative.me</span></div>
+<div class="divider"></div>
+<div class="stat-row"><span class="k">펀딩비 · 8H</span><span class="v num"><span id="fundRate">—</span><span class="u" id="fundSrc">—</span></span></div>
+<div class="mini-bar"><i id="fundBar"></i></div>
+<div class="fund-meta"><span id="fundBias">—</span><span id="fundNext">다음 펀딩 —</span></div>
+<div class="divider"></div>
+<div class="macro-rows">
+<div class="macro-row"><span class="k">USD / KRW</span><span class="v"><span id="sFx">—</span></span></div>
+<div class="macro-row"><span class="k">DXY · ECB</span><span class="v" id="sDxy">—</span></div>
+<div class="macro-row"><span class="k">김치 프리미엄</span><span class="v" id="sKimchi">—</span></div>
+</div>
+</section>
+<section class="card span5">
+<div class="card-head">
+<div>
+<div class="eyebrow">04 · Futures</div>
+<h2>포지션 &amp; 청산가 계산기</h2>
+</div>
+<div class="head-meta">Isolated 근사</div>
+</div>
+<div class="seg" id="cSide">
+<button class="seg-btn is-long is-active" data-side="long">LONG · 롱</button>
+<button class="seg-btn is-short" data-side="short">SHORT · 숏</button>
+</div>
+<div class="calc-grid">
+<div class="field">
+<label>진입가 (USD)</label>
+<div class="input-row">
+<input autocomplete="off" id="cEntry" inputmode="decimal" placeholder="0" type="text"/>
+<button class="mini" id="btnUsePrice">현재가</button>
+</div>
+</div>
+<div class="field">
+<label>증거금 (USDT)</label>
+<input autocomplete="off" id="cMargin" inputmode="decimal" type="text" value="100"/>
+</div>
+</div>
+<div class="field" style="margin-top:12px">
+<label>배율</label>
+<div class="levs" id="cLev">
+<button data-lev="5">5x</button>
+<button class="on" data-lev="10">10x</button>
+<button data-lev="20">20x</button>
+<button data-lev="50">50x</button>
+<button data-lev="100">100x</button>
+<input autocomplete="off" id="cLevCustom" inputmode="numeric" placeholder="직접" type="text"/>
+</div>
+</div>
+<div class="calc-out">
+<div class="liq">
+<div class="k">예상 청산가</div>
+<div class="v" id="outLiq">—</div>
+<div class="s" id="outLiqDist">—</div>
+</div>
+<div class="calc-mini">
+<div><span>포지션</span><b id="outQty">—</b></div>
+<div><span>명목가</span><b id="outNotional">—</b></div>
+<div><span>손실 한도</span><b id="outRisk">—</b></div>
+</div>
+</div>
+<div class="targets">
+<div class="targets-head"><span>목표가</span><span>수익 (USDT)</span><span>ROI</span></div>
+<div id="tgtRows"></div>
+<div class="target-custom">
+<label>직접 입력</label>
+<input autocomplete="off" id="cTarget" inputmode="decimal" placeholder="목표가" type="text"/>
+<span class="num" id="outCustom">—</span>
+</div>
+</div>
+<p class="fineprint">격리 마진 · 유지증거금 0.40% 기준 근사치입니다. 수수료·펀딩비·슬리피지 미반영, 실제 거래소 청산가와 차이가 있을 수 있습니다.</p>
+</section>
+<section class="card span3 risk-card">
+<div class="card-head">
+<div>
+<div class="eyebrow">05 · Risk Guard</div>
+<h2>오늘의 리스크 가드</h2>
+</div>
+</div>
+<div class="risk-fields">
+<div class="field"><label>최대 허용 손실 ($)</label><input autocomplete="off" id="rMax" inputmode="decimal" placeholder="500" type="text"/></div>
+<div class="field"><label>목표 수익 ($)</label><input autocomplete="off" id="rTarget" inputmode="decimal" placeholder="1000" type="text"/></div>
+<div class="field"><label>현재 손익 ($)</label><input autocomplete="off" id="rPnl" inputmode="decimal" placeholder="0" type="text"/></div>
+</div>
+<div class="lamp-row"><span class="lamp" id="riskLamp"></span><span id="riskLampTxt">한도 내 정상 범위</span></div>
+<div class="gauge-line">
+<div class="gl-top"><span>손실 한도 사용</span><b id="lossPct">0%</b></div>
+<div class="gl-track"><i class="loss" id="lossBar"></i></div>
+</div>
+<div class="gauge-line">
+<div class="gl-top"><span>목표 달성</span><b id="targetPct">0%</b></div>
+<div class="gl-track"><i class="target" id="targetBar"></i></div>
+</div>
+<div class="desk-rules">
+<div class="dr-h">Desk Rules</div>
+<div class="r"><i>01</i><span>한도 도달 → 오늘 매매 종료</span></div>
+<div class="r"><i>02</i><span>목표 50% 도달 → 절반 익절</span></div>
+<div class="r"><i>03</i><span>연속 2회 손실 → 사이즈 절반</span></div>
+</div>
+<div class="risk-remain">
+<span class="k">남은 허용 손실</span>
+<span class="v num" id="riskRemain">—</span>
+</div>
+<p class="fineprint">입력값은 이 브라우저에만 저장됩니다(localStorage).</p>
+</section>
+<section class="card span4 levels-card">
+<div class="card-head">
+<div>
+<div class="eyebrow">06 · Levels</div>
+<h2>지지 · 저항 메모</h2>
+</div>
+<div class="head-meta" id="srCount">0</div>
+</div>
+<div class="sr-form">
+<input autocomplete="off" id="srPrice" inputmode="decimal" placeholder="가격 (예: 60000)" type="text"/>
+<select id="srType">
+<option value="res">저항</option>
+<option value="sup">지지</option>
+</select>
+<input autocomplete="off" class="note" id="srNote" placeholder="메모 (예: 24H 고점 · 거래량 벽)" type="text"/>
+<button id="srAdd">레벨 추가</button>
+</div>
+<div class="sr-list" id="srList"></div>
+<div class="sr-hint">가격을 탭하면 계산기 진입가로 들어갑니다 · 자동 저장</div>
+</section>
+<section class="card span12">
+<div class="card-head">
+<div>
+<div class="eyebrow">07 · Calendar</div>
+<h2>주요 이벤트 타임라인</h2>
+</div>
+<div class="head-meta">11/28 — 12/31 · KST</div>
+</div>
+<div class="timeline" id="timeline"></div>
+</section>
+</main>
+<div class="wrap">
+<footer class="foot">
+<p>데이터: Binance · OKX · Coinbase · CoinGecko · Upbit · Bithumb · open.er-api.com · ECB(Frankfurter) · alternative.me · TradingView.
+    시세는 15초, 펀딩비 60초, 공포탐욕 5분 간격으로 자동 갱신됩니다. 모든 수치는 정보 제공용이며 투자 자문이 아닙니다.</p>
+<div class="sig">Private Quant Lounge</div>
+</footer>
+</div>
 <script>
 (function(){
 'use strict';
